@@ -2,6 +2,7 @@ package ch.dboeckli.guru.jpa.hibernate.dao.domain;
 
 import org.junit.jupiter.api.Test;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 
 class AuthorTest {
@@ -40,6 +41,30 @@ class AuthorTest {
 
         author1.setId(1L);
         assertNotEquals(author1, author2);
+    }
+
+    @Test
+    void testAuthorEqualityWithSameInstance() {
+        Author author = new Author();
+        author.setId(1L);
+
+        assertThat(author).isEqualTo(author);
+    }
+
+    @Test
+    void testAuthorEqualityWithNullAndDifferentType() {
+        Author author = new Author();
+        author.setId(1L);
+
+        assertThat(author).isNotEqualTo(null);
+        assertThat(author).isNotEqualTo("not an author");
+    }
+
+    @Test
+    void testAuthorHashCodeWithNullId() {
+        Author author = new Author();
+
+        assertThat(author.hashCode()).isZero();
     }
 
 }

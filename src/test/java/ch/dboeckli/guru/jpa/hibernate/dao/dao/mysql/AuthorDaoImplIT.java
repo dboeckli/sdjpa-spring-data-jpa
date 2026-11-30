@@ -41,7 +41,8 @@ class AuthorDaoImplIT {
 
         authorDao.deleteAuthorById(saved.getId());
 
-        assertThrows(ObjectRetrievalFailureException.class, () -> authorDao.getById(saved.getId()));
+        Long savedId = saved.getId();
+        assertThrows(ObjectRetrievalFailureException.class, () -> authorDao.getById(savedId));
 
     }
 
@@ -90,10 +91,7 @@ class AuthorDaoImplIT {
     void findAllAuthorsByLastName() {
         List<Author> authors = authorDao.findAllAuthorsByLastName("Smith", PageRequest.of(0, 10));
 
-        assertAll(() -> assertThat(authors).isNotNull(), () -> {
-            assert authors != null;
-            assertThat(authors.size()).isEqualTo(10);
-        });
+        assertThat(authors).hasSize(10);
     }
 
     @Test
@@ -101,13 +99,8 @@ class AuthorDaoImplIT {
         List<Author> authors = authorDao.findAllAuthorsByLastName("Smith",
                 PageRequest.of(0, 10, Sort.by(Sort.Order.desc("firstName"))));
 
-        assertAll(() -> assertThat(authors).isNotNull(), () -> {
-            assert authors != null;
-            assertThat(authors.size()).isEqualTo(10);
-        }, () -> {
-            assert authors != null;
-            assertThat(authors.getFirst().getFirstName()).isEqualTo("Yugal");
-        });
+        assertAll(() -> assertThat(authors).hasSize(10),
+                () -> assertThat(authors.getFirst().getFirstName()).isEqualTo("Yugal"));
     }
 
     @Test
@@ -115,23 +108,15 @@ class AuthorDaoImplIT {
         List<Author> authors = authorDao.findAllAuthorsByLastName("Smith",
                 PageRequest.of(0, 10, Sort.by(Sort.Order.asc("firstName"))));
 
-        assertAll(() -> assertThat(authors).isNotNull(), () -> {
-            assert authors != null;
-            assertThat(authors.size()).isEqualTo(10);
-        }, () -> {
-            assert authors != null;
-            assertThat(authors.getFirst().getFirstName()).isEqualTo("Ahmed");
-        });
+        assertAll(() -> assertThat(authors).hasSize(10),
+                () -> assertThat(authors.getFirst().getFirstName()).isEqualTo("Ahmed"));
     }
 
     @Test
     void findAllAuthorsByLastNameAllRecs() {
         List<Author> authors = authorDao.findAllAuthorsByLastName("Smith", PageRequest.of(0, 100));
 
-        assertAll(() -> assertThat(authors).isNotNull(), () -> {
-            assert authors != null;
-            assertThat(authors.size()).isEqualTo(40);
-        });
+        assertThat(authors).hasSize(40);
     }
 
 }

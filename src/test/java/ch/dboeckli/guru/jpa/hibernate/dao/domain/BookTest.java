@@ -2,6 +2,7 @@ package ch.dboeckli.guru.jpa.hibernate.dao.domain;
 
 import org.junit.jupiter.api.Test;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
@@ -43,6 +44,30 @@ class BookTest {
         book2.setId(1L);
 
         assertEquals(book1.hashCode(), book2.hashCode());
+    }
+
+    @Test
+    void testBookEqualityWithSameInstance() {
+        Book book = new Book("Book 1", "ISBN1", "Publisher 1");
+        book.setId(1L);
+
+        assertThat(book).isEqualTo(book);
+    }
+
+    @Test
+    void testBookEqualityWithNullAndDifferentType() {
+        Book book = new Book("Book 1", "ISBN1", "Publisher 1");
+        book.setId(1L);
+
+        assertThat(book).isNotEqualTo(null);
+        assertThat(book).isNotEqualTo("not a book");
+    }
+
+    @Test
+    void testBookHashCodeWithNullId() {
+        Book book = new Book("Book 1", "ISBN1", "Publisher 1");
+
+        assertThat(book.hashCode()).isZero();
     }
 
 }
