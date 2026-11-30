@@ -94,7 +94,8 @@ class BookDaoImplIT {
 
         bookDao.deleteBookById(saved.getId());
 
-        assertThrows(ObjectRetrievalFailureException.class, () -> bookDao.getById(saved.getId()));
+        Long savedId = saved.getId();
+        assertThrows(ObjectRetrievalFailureException.class, () -> bookDao.getById(savedId));
     }
 
     @Test
@@ -122,7 +123,7 @@ class BookDaoImplIT {
     void findAllBooksPage10_pageable() {
         List<Book> books = bookDao.findAllBooks(PageRequest.of(10, 10));
 
-        assertAll(() -> assertThat(books).isNotNull(), () -> assertThat(books).hasSize(0));
+        assertThat(books).isEmpty();
     }
 
     @Test
@@ -143,7 +144,7 @@ class BookDaoImplIT {
     void findAllBooksPage10() {
         List<Book> books = bookDao.findAllBooks(10, 100);
 
-        assertAll(() -> assertThat(books).isNotNull(), () -> assertThat(books).hasSize(0));
+        assertThat(books).isEmpty();
     }
 
     @Test
